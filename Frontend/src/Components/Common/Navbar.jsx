@@ -1,0 +1,68 @@
+ import React, { useState } from "react";
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <nav className="w-full bg-[ECECEC] text-black sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        
+        {/* Logo */}
+        <h1 className="text-2xl font-bold text-sky-400">
+          MindTRick
+        </h1>
+
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex items-center gap-8 font-medium">
+          <li><a href="#" className="hover:text-sky-400">Home</a></li>
+          <li><a href="#" className="hover:text-sky-400">Services</a></li>
+          <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
+          <li><a href="#" className="hover:text-sky-400">About</a></li>
+          <li><a href="#" className="hover:text-sky-400">Contact</a></li>
+        </ul>
+
+        {/* Desktop Call Button */}
+        <a
+          href="tel:xxxxxxxxxx"
+          className="hidden md:inline-block bg-sky-400 text-slate-900 px-4 py-2 rounded-lg font-semibold hover:bg-sky-500 transition"
+        >
+          📞 xxxxxxxxxx
+        </a>
+
+        {/* Hamburger */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden focus:outline-none"
+        >
+          <div className="space-y-1">
+            <span className="block w-6 h-0.5 bg-black"></span>
+            <span className="block w-6 h-0.5 bg-black"></span>
+            <span className="block w-6 h-0.5 bg-black"></span>
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <div className="md:hidden  bg-[ECECEC]">
+          <ul className="flex flex-col items-center gap-6 py-6 font-medium">
+            <li><a href="#" className="hover:text-sky-400">Home</a></li>
+            <li><a href="#" className="hover:text-sky-400">Services</a></li>
+       <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
+          <li><a href="#" className="hover:text-sky-400">About</a></li>
+          <li><a href="#" className="hover:text-sky-400">Contact</a></li>
+
+            <a
+              href="tel:xxxxxxxxxx"
+              className="bg-sky-400 text-slate-900 px-5 py-2 rounded-lg font-semibold hover:bg-sky-500 transition"
+            >
+              📞 xxxxxxxxxx
+            </a>
+          </ul>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
