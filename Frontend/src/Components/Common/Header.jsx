@@ -1,4 +1,4 @@
- import Navbar from './navbar'
+ import Navbar from '../Common/Navbar'
 import TopBar from '../Layout/TopBar'
 
 function Header() {

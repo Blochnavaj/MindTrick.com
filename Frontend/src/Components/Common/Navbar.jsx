@@ -26,7 +26,7 @@ const Navbar = () => {
           href="tel:xxxxxxxxxx"
           className="hidden md:inline-block bg-sky-400 text-slate-900 px-4 py-2 rounded-lg font-semibold hover:bg-sky-500 transition"
         >
-          📞 xxxxxxxxxx
+          📞 7383034778
         </a>
 
         {/* Hamburger */}
@@ -56,7 +56,7 @@ const Navbar = () => {
               href="tel:xxxxxxxxxx"
               className="bg-sky-400 text-slate-900 px-5 py-2 rounded-lg font-semibold hover:bg-sky-500 transition"
             >
-              📞 xxxxxxxxxx
+              📞 7383034778
             </a>
           </ul>
         </div>
