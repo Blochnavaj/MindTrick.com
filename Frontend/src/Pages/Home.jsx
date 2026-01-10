@@ -1,8 +1,12 @@
 import React from 'react'
+import Hero from '../Components/Common/Hero'
 
 function Home() {
   return (
-    <div>homepage </div>
+    <div>
+      <Hero />
+
+    </div>
   )
 }
 

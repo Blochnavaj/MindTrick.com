@@ -1,12 +1,12 @@
- import React, { useState } from "react";
+import React, { useState } from "react";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="w-full bg-[ECECEC] text-black sticky top-0 z-50">
+    <nav className="w-full bg-[ECECEC] text-black  top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        
+
         {/* Logo */}
         <h1 className="text-2xl font-bold text-sky-400">
           MindTRick
@@ -48,9 +48,9 @@ const Navbar = () => {
           <ul className="flex flex-col items-center gap-6 py-6 font-medium">
             <li><a href="#" className="hover:text-sky-400">Home</a></li>
             <li><a href="#" className="hover:text-sky-400">Services</a></li>
-       <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
-          <li><a href="#" className="hover:text-sky-400">About</a></li>
-          <li><a href="#" className="hover:text-sky-400">Contact</a></li>
+            <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
+            <li><a href="#" className="hover:text-sky-400">About</a></li>
+            <li><a href="#" className="hover:text-sky-400">Contact</a></li>
 
             <a
               href="tel:xxxxxxxxxx"
