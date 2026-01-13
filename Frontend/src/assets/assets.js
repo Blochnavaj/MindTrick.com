@@ -1,6 +1,25 @@
 import hero from '../assets/Hero_section.svg'
+import picture from '../assets/Picture.svg'
+import service1 from '../assets/consultation_1.svg'
+import service2 from '../assets/people_1.png'
+import service3 from '../assets/family_1.svg'
+import service4 from '../assets/icons8-stress-64_1.svg'
+import service5 from '../assets/advisor_1.svg'
+import service6 from '../assets/mental-health_1.svg'
+import service7 from '../assets/mental-health_(1)_1.svg'
+import service8 from '../assets/seminar-conference_1.svg'
+import service9 from '../assets/depression_1.svg'
+import service10 from '../assets/productivity_1.svg'
 
 
 export const  assets = {
-   hero
+   hero,
+   picture,
+   service1,
+   service2,
+   service3,
+   service4,
+   service10,
+   service5,
+   service6,service7,service8,service9
 }
