@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -14,11 +15,11 @@ const Navbar = () => {
 
         {/* Desktop Menu */}
         <ul className="hidden md:flex items-center gap-8 font-medium">
-          <li><a href="#" className="hover:text-sky-400">Home</a></li>
-          <li><a href="#" className="hover:text-sky-400">Services</a></li>
-          <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
-          <li><a href="#" className="hover:text-sky-400">About</a></li>
-          <li><a href="#" className="hover:text-sky-400">Contact</a></li>
+          <li><NavLink to="/" className="hover:text-sky-400">Home</NavLink></li>
+          <li><NavLink to="/services" className="hover:text-sky-400">Services</NavLink></li>
+          <li><NavLink to="/psychologist" className="hover:text-sky-400">Psychologist</NavLink></li>
+          <li><NavLink to="/about-us" className="hover:text-sky-400">About</NavLink></li>
+          <li><NavLink to="/contact" className="hover:text-sky-400">Contact</NavLink  ></li>
         </ul>
 
         {/* Desktop Call Button */}
