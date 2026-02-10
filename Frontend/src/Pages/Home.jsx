@@ -3,6 +3,8 @@ import Hero from '../Components/Common/Hero'
 import ModeWork from '../Components/Common/ModeWork'
 import ExploreServices from '../Components/Common/ExploreServices'
 import Testimonials from '../Components/Common/Testimonials'
+import Feedback from '../Components/Common/Feedback'
+import FAQ from '../Components/Common/FAQ'
 // import MentalHealthIssues from '../Components/Common/MentalHealthIssues'
 
 function Home() {
@@ -24,6 +26,13 @@ function Home() {
 
       {/* Testimonials section in home page */}
       <Testimonials />
+
+
+      {/* Feedback section  */}
+      <Feedback/>
+
+      {/* Faq section  */}
+      <FAQ/>
     </div>
   )
 }
