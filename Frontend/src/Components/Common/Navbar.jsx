@@ -47,11 +47,11 @@ const Navbar = () => {
       {open && (
         <div className="md:hidden  bg-[ECECEC]">
           <ul className="flex flex-col items-center gap-6 py-6 font-medium">
-            <li><a href="#" className="hover:text-sky-400">Home</a></li>
-            <li><a href="#" className="hover:text-sky-400">Services</a></li>
-            <li><a href="#" className="hover:text-sky-400">Psychologist</a></li>
-            <li><a href="#" className="hover:text-sky-400">About</a></li>
-            <li><a href="#" className="hover:text-sky-400">Contact</a></li>
+            <li><NavLink to="/" className="hover:text-sky-400">Home</NavLink></li>
+            <li><NavLink to="/services" className="hover:text-sky-400">Services</NavLink></li>
+            <li><NavLink to="/psychologist" className="hover:text-sky-400">Psychologist</NavLink></li>
+            <li><NavLink to="/about-us" className="hover:text-sky-400">About</NavLink></li>
+            <li><NavLink to="/contact" className="hover:text-sky-400">Contact</NavLink  ></li>
 
             <a
               href="tel:xxxxxxxxxx"

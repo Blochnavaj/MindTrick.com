@@ -14,7 +14,14 @@ import testi1 from '../assets/advisor_1.svg'
 import testi2 from '../assets/Vector.svg'
 import testi3 from '../assets/support_agent.svg'
 import testi4 from '../assets/access_time.svg'
-
+import s1 from '../assets/S1.svg'
+import s2 from '../assets/S2.svg'
+import s3 from '../assets/S3.svg'
+import s4 from '../assets/S4.svg'
+import s5 from '../assets/S5.svg'
+import s6 from '../assets/S6.svg'
+import s7 from '../assets/S7.svg'
+ 
 export const  assets = {
    hero,
    picture,
@@ -26,4 +33,5 @@ export const  assets = {
    service5,
    service6,service7,service8,service9,
    testi1,testi2,testi3,testi4,
+   s1,s2,s3,s4,s5,s6,s7
 }
