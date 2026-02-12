@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function ServicesHero({
   title,
@@ -8,6 +9,8 @@ function ServicesHero({
   onPrimaryClick,
   onSecondaryClick,
 }) {
+  const navigate = useNavigate();
+
   return (
     <section className="w-full bg-gray-100 py-16 px-6 md:px-12">
       <div className="max-w-4xl mx-auto text-center">

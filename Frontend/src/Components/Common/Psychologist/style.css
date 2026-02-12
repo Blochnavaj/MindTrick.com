@@ -1,0 +1,312 @@
+/* Psychologist.css */
+
+/* Base Styles */
+.psychologist-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  font-size: 1.125rem;
+  color: #64748b;
+  margin-bottom: 2.5rem;
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+}
+
+/* Table Styles */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  background: white;
+}
+
+.psychologist-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.95rem;
+}
+
+.psychologist-table thead tr {
+  background: linear-gradient(to right, #f8fafc, #f1f5f9);
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.psychologist-table th {
+  text-align: left;
+  padding: 1.25rem 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.psychologist-table td {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.psychologist-table tbody tr:hover {
+  background-color: #f8fafc;
+  transition: background-color 0.2s;
+}
+
+/* Profile Image Cell */
+.profile-cell {
+  width: 100px;
+}
+
+.profile-image-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name & Credentials */
+.doctor-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.doctor-qualification {
+  color: #3b82f6;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+.doctor-university {
+  color: #475569;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  background: #f1f5f9;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Experience Cell */
+.experience {
+  margin-bottom: 0.25rem;
+  color: #1e293b;
+}
+
+.alumni small {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+/* Specialization */
+.specialization-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.35rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Fee Cell */
+.fee-amount {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.insurance {
+  color: #64748b;
+  font-size: 0.7rem;
+  display: block;
+}
+
+/* About Cell */
+.doctor-about {
+  color: #334155;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 280px;
+}
+
+/* Mobile Cards - Hidden by default on desktop */
+.mobile-cards {
+  display: none;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .psychologist-table {
+    font-size: 0.85rem;
+  }
+  
+  .profile-image-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .doctor-name {
+    font-size: 1rem;
+  }
+  
+  .fee-amount {
+    font-size: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* Hide table on mobile, show cards */
+  .table-responsive {
+    display: none;
+  }
+  
+  .mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .doctor-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+  }
+  
+  .card-header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  
+  .card-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dbeafe;
+  }
+  
+  .card-title h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.25rem 0;
+  }
+  
+  .qualification {
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  
+  .card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  
+  .detail-label {
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.85rem;
+    min-width: 100px;
+  }
+  
+  .specialization-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  
+  .fee-highlight {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.1rem;
+  }
+  
+  .about-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    border-bottom: none;
+  }
+  
+  .about-text p {
+    margin: 0;
+    color: #334155;
+    line-height: 1.6;
+    font-size: 0.9rem;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .psychologist-container {
+    padding: 1rem;
+  }
+  
+  .page-title {
+    font-size: 1.75rem;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
