@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { assets } from "../../assets/assets";
+import { useNavigate } from "react-router-dom";
 
 function HealingSeminarSection() {
   const [showMore, setShowMore] = useState(false);
+
+  const navigate = useNavigate();
 
   return (
     <section className="bg-[#f4f6f9] py-20 px-6 md:px-16">
@@ -34,7 +37,7 @@ function HealingSeminarSection() {
               you on your journey.
             </p>
 
-            <button className="mt-8 bg-blue-600 hover:bg-blue-700 transition text-white px-8 py-3 rounded-full shadow-lg">
+            <button onClick={() => navigate("/contact")} className="mt-8 bg-blue-600 hover:bg-blue-700 transition text-white px-8 py-3 rounded-full shadow-lg">
               Contact Us →
             </button>
           </div>
