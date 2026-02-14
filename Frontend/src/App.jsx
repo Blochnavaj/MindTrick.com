@@ -1,5 +1,5 @@
- import React from 'react'
-import { Routes , Route} from 'react-router-dom'
+import React from 'react'
+import { Routes, Route } from 'react-router-dom'
 import UserLayout from './Components/Layout/UserLayout'
 import About from './Pages/About'
 import Home from './Pages/Home'
@@ -7,23 +7,42 @@ import Services from './Pages/Services'
 import Contact from './Pages/Contact'
 import Psychologist from './Pages/Psychologist'
 import ScrollToTop from './Components/Common/ScrollToTop'
- 
- function App() {
-   return (
-     <>
-        <ScrollToTop/>
-       <Routes>
+import AdminLayout from './Components/Admin/AdminLayout'
+import AdminDashboardPage from './Pages/AdminDashboard'
+import AdminModeWork from './Components/Admin/AdminModeWork'
+import AdminAbout from './Components/Admin/AdminAbout'
+import AdminContact from './Components/Admin/AdminContact'
+import AdminServices from './Components/Admin/AdminServices'
+import AdminDoctors from './Components/Admin/AdminDoctors'
+import AdminChangeLogo from './Components/Admin/AdminChangeLogo'
+function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
 
-        <Route path='/' element={<UserLayout/>}>
-           <Route index element={<Home/>} />
-           <Route path='about-us' element={<About/>} />
-           <Route path='services' element={<Services/>} />
-           <Route path='contact' element={<Contact/>} />
-           <Route path='psychologist' element={<Psychologist/>} />
+        <Route path='/' element={<UserLayout />}>
+          <Route index element={<Home />} />
+          <Route path='about-us' element={<About />} />
+          <Route path='services' element={<Services />} />
+          <Route path='contact' element={<Contact />} />
+          <Route path='psychologist' element={<Psychologist />} />
         </Route>
-       </Routes>
-     </>
-   )
- }
- 
- export default App
+
+        {/* Admin Routes */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="mode-work" element={<AdminModeWork />} />
+          <Route path="logo" element={<AdminChangeLogo />} />
+          <Route path="website/about" element={<AdminAbout />} />
+          <Route path="website/contact" element={<AdminContact />} />
+          <Route path="website/services" element={<AdminServices />} />
+          <Route path="website/psychologists" element={<AdminDoctors />} />
+
+        </Route>
+      </Routes>
+    </>
+  )
+}
+
+export default App
