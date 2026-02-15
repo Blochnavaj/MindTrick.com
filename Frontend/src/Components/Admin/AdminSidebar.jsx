@@ -27,6 +27,9 @@ const navLinks = [
     children: [
       { label: "Change Logo", to: "/admin/logo" },
       { label: "mode-work", to: "/admin/mode-work" },
+      { label : 'Services Icons', to : '/admin/services-icons' },
+      { label : 'Testimonials Icons', to : '/admin/testimonials-icons' },
+      { label : 'Feedback Section', to : '/admin/feedback-section' },
 
     ],
   },
@@ -171,7 +174,7 @@ function AdminSidebar() {
         </nav>
 
         {/* Logout */}
-        {/* <div className="absolute bottom-0 w-full px-6 py-4 border-t">
+        <div className="absolute bottom-0 w-full px-6 py-4 border-t">
           <button
             onClick={handleLogout}
             className="w-full flex items-center justify-center gap-2 bg-sky-500 text-white py-2 rounded-lg hover:bg-sky-600"
@@ -179,7 +182,7 @@ function AdminSidebar() {
             <LogOut size={18} />
             Log Out
           </button>
-        </div> */}
+        </div>
       </aside>
 
       {/* Overlay */}

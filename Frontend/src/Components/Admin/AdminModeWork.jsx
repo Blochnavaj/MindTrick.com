@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Plus, Trash2, Upload, Save } from "lucide-react";
 
 function AdminModeWork() {
   const [slides, setSlides] = useState([
@@ -8,131 +9,156 @@ function AdminModeWork() {
       description:
         "Our online counseling sessions make it easy and safe to talk with a psychologist anytime, from anywhere.",
       image:
-        "https://media.istockphoto.com/id/1363659665/vector/psychologist-doctor-online-consultation-psychotherapy-practice-psychological-help.jpg?s=612x612&w=0&k=20&c=NDy1JzeXlWjX42ofCj4mXcygSLBf4bpNvMkJ_-DdRJQ=",
-      order: 1,
+        "https://media.istockphoto.com/id/1363659665/vector/psychologist-doctor-online-consultation-psychotherapy-practice-psychological-help.jpg",
     },
   ]);
 
-  const [selectedSlide, setSelectedSlide] = useState(slides[0]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setSelectedSlide({ ...selectedSlide, [name]: value });
+  // Add new slide
+  const addSlide = () => {
+    const newSlide = {
+      id: Date.now(),
+      title: "",
+      description: "",
+      image: "",
+    };
+    setSlides([...slides, newSlide]);
   };
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const imageURL = URL.createObjectURL(file);
-      setSelectedSlide({ ...selectedSlide, image: imageURL });
-    }
-  };
-
-  const handleSave = () => {
+  // Update slide
+  const handleChange = (id, field, value) => {
     const updatedSlides = slides.map((slide) =>
-      slide.id === selectedSlide.id ? selectedSlide : slide
+      slide.id === id ? { ...slide, [field]: value } : slide
     );
     setSlides(updatedSlides);
-    alert("Slide Updated (UI Only)");
+  };
+
+  // Image upload preview
+  const handleImageUpload = (id, file) => {
+    const imageUrl = URL.createObjectURL(file);
+    handleChange(id, "image", imageUrl);
+  };
+
+  // Delete slide
+  const deleteSlide = (id) => {
+    setSlides(slides.filter((slide) => slide.id !== id));
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-10">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <div className="w-full min-h-screen bg-gray-100 p-4 md:p-8">
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10">
         
-        {/* LEFT SIDE - FORM */}
-        <div className="bg-white p-8 rounded-2xl shadow-md">
-          <h2 className="text-2xl font-bold mb-6">
-            Edit Mode Work Section
+        {/* Header */}
+        <div className="flex justify-between items-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Manage How It Works Slides
           </h2>
 
-          {/* Title */}
-          <div className="mb-4">
-            <label className="block text-sm font-medium mb-2">
-              Slide Title
-            </label>
-            <input
-              type="text"
-              name="title"
-              value={selectedSlide.title}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-            />
-          </div>
-
-          {/* Description */}
-          <div className="mb-4">
-            <label className="block text-sm font-medium mb-2">
-              Description
-            </label>
-            <textarea
-              name="description"
-              rows="5"
-              value={selectedSlide.description}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-            />
-          </div>
-
-          {/* Order */}
-          <div className="mb-4">
-            <label className="block text-sm font-medium mb-2">
-              Slide Order
-            </label>
-            <input
-              type="number"
-              name="order"
-              value={selectedSlide.order}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-            />
-          </div>
-
-          {/* Image Upload */}
-          <div className="mb-6">
-            <label className="block text-sm font-medium mb-2">
-              Change Image
-            </label>
-            <input
-              type="file"
-              onChange={handleImageChange}
-              className="w-full"
-            />
-          </div>
-
-          {/* Save Button */}
           <button
-            onClick={handleSave}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition"
+            onClick={addSlide}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition"
           >
-            Save Changes
+            <Plus size={18} />
+            Add Slide
           </button>
         </div>
 
-        {/* RIGHT SIDE - LIVE PREVIEW */}
-        <div className="bg-white p-8 rounded-2xl shadow-md">
-          <h2 className="text-2xl font-bold mb-6">
-            Live Preview
-          </h2>
+        {/* Slides List */}
+        <div className="space-y-8">
+          {slides.map((slide, index) => (
+            <div
+              key={slide.id}
+              className="border rounded-2xl p-6 bg-gray-50 shadow-sm"
+            >
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="font-semibold text-lg">
+                  Slide {index + 1}
+                </h3>
 
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <img
-              src={selectedSlide.image}
-              alt="Preview"
-              className="w-full h-[300px] object-cover"
-            />
-          </div>
+                <button
+                  onClick={() => deleteSlide(slide.id)}
+                  className="flex items-center gap-1 text-red-500 hover:text-red-700"
+                >
+                  <Trash2 size={16} />
+                  Delete
+                </button>
+              </div>
 
-          <div className="mt-6">
-            <h3 className="text-xl font-semibold mb-3">
-              {selectedSlide.title}
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              {selectedSlide.description}
-            </p>
-          </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                
+                {/* Left Side - Text Fields */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Title
+                    </label>
+                    <input
+                      type="text"
+                      value={slide.title}
+                      onChange={(e) =>
+                        handleChange(slide.id, "title", e.target.value)
+                      }
+                      className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+                      placeholder="Enter slide title"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      rows="4"
+                      value={slide.description}
+                      onChange={(e) =>
+                        handleChange(slide.id, "description", e.target.value)
+                      }
+                      className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+                      placeholder="Enter slide description"
+                    />
+                  </div>
+
+                  <button className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                    <Save size={16} />
+                    Save Slide
+                  </button>
+                </div>
+
+                {/* Right Side - Image Upload */}
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Upload Image
+                  </label>
+
+                  <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-6 cursor-pointer hover:border-blue-500 transition">
+                    <Upload className="w-6 h-6 text-gray-500 mb-2" />
+                    <span className="text-sm text-gray-600">
+                      Click to upload image
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) =>
+                        handleImageUpload(slide.id, e.target.files[0])
+                      }
+                      className="hidden"
+                    />
+                  </label>
+
+                  {slide.image && (
+                    <div className="mt-4 border rounded-xl p-4 bg-white flex justify-center">
+                      <img
+                        src={slide.image}
+                        alt="Preview"
+                        className="max-h-40 object-contain rounded-lg"
+                      />
+                    </div>
+                  )}
+                </div>
+
+              </div>
+            </div>
+          ))}
         </div>
-
       </div>
     </div>
   );

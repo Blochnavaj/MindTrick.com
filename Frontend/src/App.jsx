@@ -15,6 +15,9 @@ import AdminContact from './Components/Admin/AdminContact'
 import AdminServices from './Components/Admin/AdminServices'
 import AdminDoctors from './Components/Admin/AdminDoctors'
 import AdminChangeLogo from './Components/Admin/AdminChangeLogo'
+import ServicesIcon from './Components/Admin/ServicesIcon'
+import TestimonialsIcons from './Components/Admin/TestimonialsIcons'
+import FeedbackSection from './Components/Admin/FeedbackSection'
 function App() {
   return (
     <>
@@ -34,6 +37,10 @@ function App() {
           <Route index element={<AdminDashboardPage />} />
           <Route path="mode-work" element={<AdminModeWork />} />
           <Route path="logo" element={<AdminChangeLogo />} />
+          <Route path='services-icons' element={<ServicesIcon/>} />
+          <Route path='testimonials-icons' element={<TestimonialsIcons/>} />
+          <Route path='feedback-section' element={<FeedbackSection/>} />
+
           <Route path="website/about" element={<AdminAbout />} />
           <Route path="website/contact" element={<AdminContact />} />
           <Route path="website/services" element={<AdminServices />} />

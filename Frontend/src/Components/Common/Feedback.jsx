@@ -4,7 +4,7 @@ const testimonials = [
   {
     name: "Anjali Sharma",
     text: "The sessions helped me understand myself better. I feel calmer and more confident now.",
-    highlighted: true,
+    
   },
   {
     name: "Rahul Mehta",
