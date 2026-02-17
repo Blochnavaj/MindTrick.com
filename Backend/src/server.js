@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv'
 import connectDB from './Config/db.js'
 import router from './routes/authRoutes.js';
+import AdminRouter from './routes/adminRoutes.js';
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 connectDB(); 
 
 app.use("/api/" , router);
+app.use('/api/admin' , AdminRouter);
 
 const PORT = process.env.PORT || 4500;
 
