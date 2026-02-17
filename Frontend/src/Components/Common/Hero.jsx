@@ -1,4 +1,4 @@
- import React from "react";
+import React from "react";
 import { assets } from "../../assets/assets";
 
 function Hero() {
@@ -24,9 +24,7 @@ function Hero() {
               Online Appointment
             </button>
 
-            <button className="px-6 py-3 border border-indigo-600 text-indigo-600 rounded-lg font-medium hover:bg-indigo-50 transition">
-              Login / Register
-            </button>
+       
 
             <button className="px-6 py-3 text-gray-700 font-medium hover:text-indigo-600 transition">
               Explore Our Services →
