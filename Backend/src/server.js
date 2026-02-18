@@ -5,6 +5,7 @@ import connectDB from './Config/db.js'
 import router from './routes/authRoutes.js';
 import AdminRouter from './routes/adminRoutes.js';
 import logoRouter from './routes/LogoRoutes.js';
+import ModeWorkRouter from './routes/howItWorksRoutes.js';
 
 dotenv.config();
 
@@ -20,7 +21,8 @@ connectDB();
 
 app.use("/api/" , router);
 app.use('/api/admin' , AdminRouter);
-app.use('/api/site', logoRouter);
+app.use('/api/site', logoRouter); // logo change router 
+app.use('/api/how-it-works' , ModeWorkRouter) // mode of work api 
 
 const PORT = process.env.PORT || 4500;
 

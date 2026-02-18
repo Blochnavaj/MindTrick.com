@@ -5,7 +5,7 @@ import cloudinary from "../Config/cloudinary.js";
 const storage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: "mindtrick/logo",
+    folder: "mindtrick/Folder",
     allowed_formats: ["jpg", "png", "jpeg", "webp"],
   },
 });
