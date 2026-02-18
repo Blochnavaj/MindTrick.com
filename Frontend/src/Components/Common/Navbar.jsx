@@ -1,10 +1,11 @@
  import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { loginWithGoogle, logoutUser } from "../../services/authService";
-
+ 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [logo, setLogo] = useState("");
 
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
@@ -27,6 +28,26 @@ const Navbar = () => {
     setUser(null);
   };
 
+  // 🔥 GET LOGO API
+useEffect(() => {
+  const fetchLogo = async () => {
+    try {
+      const res = await fetch("http://localhost:3000/api/site/logo");
+      const data = await res.json();
+
+      if (data?.logo) {
+        setLogo(data.logo);
+      }
+    } catch (error) {
+      console.error("Error fetching logo:", error);
+    }
+  };
+
+  fetchLogo(); 
+}, []); 
+
+
+
   const navLinkClass = ({ isActive }) =>
     `relative transition ${
       isActive
@@ -39,9 +60,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
 
         {/* Logo */}
-        <h1 className="text-2xl font-extrabold text-sky-500 tracking-wide">
-          MindTRick
-        </h1>
+        <img className="h-10 w-auto" src={logo} alt="MindTRick Logo" > 
+        </img>
 
         {/* Desktop Menu */}
         <ul className="hidden md:flex items-center gap-8 font-medium">
