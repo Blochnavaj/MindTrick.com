@@ -19,10 +19,12 @@ import ServicesIcon from './Components/Admin/ServicesIcon'
 import TestimonialsIcons from './Components/Admin/TestimonialsIcons'
 import FeedbackSection from './Components/Admin/FeedbackSection'
 import AdminRoute from './routes/AdminRoute'
+import { Toaster } from 'react-hot-toast'
 function App() {
   return (
     <>
       <ScrollToTop />
+      <Toaster position="top-right" reverseOrder={false} /> 
       <Routes>
 
         <Route path='/' element={<UserLayout />}>

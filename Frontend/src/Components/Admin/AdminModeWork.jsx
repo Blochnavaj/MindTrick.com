@@ -1,52 +1,185 @@
-import React, { useState } from "react";
+ import React, { useEffect, useState } from "react";
 import { Plus, Trash2, Upload, Save } from "lucide-react";
+import toast from "react-hot-toast";
+import { getAuth } from "firebase/auth";
 
 function AdminModeWork() {
-  const [slides, setSlides] = useState([
-    {
-      id: 1,
-      title: "Why Choose Online Therapy?",
-      description:
-        "Our online counseling sessions make it easy and safe to talk with a psychologist anytime, from anywhere.",
-      image:
-        "https://media.istockphoto.com/id/1363659665/vector/psychologist-doctor-online-consultation-psychotherapy-practice-psychological-help.jpg",
-    },
-  ]);
+  const [slides, setSlides] = useState([]);
+  const [loadingId, setLoadingId] = useState(null);
+  const [deleteLoadingId, setDeleteLoadingId] = useState(null);
+  const [addLoading, setAddLoading] = useState(false);
 
-  // Add new slide
-  const addSlide = () => {
-    const newSlide = {
-      id: Date.now(),
-      title: "",
-      description: "",
-      image: "",
-    };
-    setSlides([...slides, newSlide]);
+  const auth = getAuth();
+
+  // 🔥 Get Fresh Firebase Token
+  const getToken = async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      toast.error("User not logged in ❌");
+      return null;
+    }
+    return await user.getIdToken(true);
   };
 
-  // Update slide
-  const handleChange = (id, field, value) => {
-    const updatedSlides = slides.map((slide) =>
-      slide.id === id ? { ...slide, [field]: value } : slide
+  // 🔥 Fetch Slides
+  const fetchSlides = async () => {
+    try {
+      const res = await fetch(
+        "http://localhost:3000/api/how-it-works"
+      );
+
+      if (!res.ok) throw new Error("Failed to fetch slides");
+
+      const data = await res.json();
+      setSlides(data);
+    } catch (error) {
+      toast.error("Failed to fetch slides ❌");
+    }
+  };
+
+  useEffect(() => {
+    fetchSlides();
+  }, []);
+
+  // ➕ Add Slide
+ const addSlide = async () => {
+  try {
+    setAddLoading(true);
+
+    const token = await getToken();
+    if (!token) return;
+
+    const formData = new FormData();
+    formData.append("title", "New Slide");
+    formData.append("description", "Description");
+    formData.append("order", slides.length);
+
+    const res = await fetch(
+      "http://localhost:3000/api/how-it-works",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      }
     );
-    setSlides(updatedSlides);
+
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.message);
+
+    toast.success("Slide added successfully ✅");
+    fetchSlides();
+  } catch (error) {
+    toast.error(error.message || "Failed to add slide ❌");
+  } finally {
+    setAddLoading(false);
+  }
+};
+
+
+
+  // 🔄 Handle Input Change
+  const handleChange = (id, field, value) => {
+    setSlides((prev) =>
+      prev.map((slide) =>
+        slide._id === id ? { ...slide, [field]: value } : slide
+      )
+    );
   };
 
-  // Image upload preview
+  // 💾 Save Slide
+  const saveSlide = async (slide) => {
+    try {
+      setLoadingId(slide._id);
+
+      const token = await getToken();
+      if (!token) return;
+
+      const formData = new FormData();
+      formData.append("title", slide.title);
+      formData.append("description", slide.description);
+      formData.append("order", slide.order || 0);
+
+      if (slide.newImage) {
+        formData.append("image", slide.newImage);
+      }
+
+      const res = await fetch(
+        `http://localhost:3000/api/how-it-works/${slide._id}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.message);
+
+      toast.success("Slide updated successfully ✅");
+      fetchSlides();
+    } catch (error) {
+      toast.error(error.message || "Update failed ❌");
+    } finally {
+      setLoadingId(null);
+    }
+  };
+
+  // 🖼 Upload Image Preview
   const handleImageUpload = (id, file) => {
-    const imageUrl = URL.createObjectURL(file);
-    handleChange(id, "image", imageUrl);
+    setSlides((prev) =>
+      prev.map((slide) =>
+        slide._id === id
+          ? {
+              ...slide,
+              image: URL.createObjectURL(file),
+              newImage: file,
+            }
+          : slide
+      )
+    );
   };
 
-  // Delete slide
-  const deleteSlide = (id) => {
-    setSlides(slides.filter((slide) => slide.id !== id));
+  // ❌ Delete Slide
+  const deleteSlide = async (id) => {
+    try {
+      setDeleteLoadingId(id);
+
+      const token = await getToken();
+      if (!token) return;
+
+      const res = await fetch(
+        `http://localhost:3000/api/how-it-works/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.message);
+
+      toast.success("Slide deleted successfully 🗑️");
+      fetchSlides();
+    } catch (error) {
+      toast.error(error.message || "Delete failed ❌");
+    } finally {
+      setDeleteLoadingId(null);
+    }
   };
 
   return (
     <div className="w-full min-h-screen bg-gray-100 p-4 md:p-8">
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10">
-        
+
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-2xl md:text-3xl font-bold">
@@ -55,18 +188,23 @@ function AdminModeWork() {
 
           <button
             onClick={addSlide}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition"
+            disabled={addLoading}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition disabled:opacity-50"
           >
-            <Plus size={18} />
-            Add Slide
+            {addLoading ? "Adding..." : (
+              <>
+                <Plus size={18} />
+                Add Slide
+              </>
+            )}
           </button>
         </div>
 
-        {/* Slides List */}
+        {/* Slides */}
         <div className="space-y-8">
           {slides.map((slide, index) => (
             <div
-              key={slide.id}
+              key={slide._id}
               className="border rounded-2xl p-6 bg-gray-50 shadow-sm"
             >
               <div className="flex justify-between items-center mb-4">
@@ -75,18 +213,24 @@ function AdminModeWork() {
                 </h3>
 
                 <button
-                  onClick={() => deleteSlide(slide.id)}
-                  className="flex items-center gap-1 text-red-500 hover:text-red-700"
+                  onClick={() => deleteSlide(slide._id)}
+                  disabled={deleteLoadingId === slide._id}
+                  className="flex items-center gap-1 text-red-500 hover:text-red-700 disabled:opacity-50"
                 >
-                  <Trash2 size={16} />
-                  Delete
+                  {deleteLoadingId === slide._id
+                    ? "Deleting..."
+                    : (
+                      <>
+                        <Trash2 size={16} />
+                        Delete
+                      </>
+                    )}
                 </button>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                
-                {/* Left Side - Text Fields */}
                 <div className="space-y-4">
+
                   <div>
                     <label className="block text-sm font-medium mb-1">
                       Title
@@ -95,10 +239,9 @@ function AdminModeWork() {
                       type="text"
                       value={slide.title}
                       onChange={(e) =>
-                        handleChange(slide.id, "title", e.target.value)
+                        handleChange(slide._id, "title", e.target.value)
                       }
                       className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-                      placeholder="Enter slide title"
                     />
                   </div>
 
@@ -110,20 +253,29 @@ function AdminModeWork() {
                       rows="4"
                       value={slide.description}
                       onChange={(e) =>
-                        handleChange(slide.id, "description", e.target.value)
+                        handleChange(slide._id, "description", e.target.value)
                       }
                       className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-                      placeholder="Enter slide description"
                     />
                   </div>
 
-                  <button className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
-                    <Save size={16} />
-                    Save Slide
+                  <button
+                    onClick={() => saveSlide(slide)}
+                    disabled={loadingId === slide._id}
+                    className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition disabled:opacity-50"
+                  >
+                    {loadingId === slide._id
+                      ? "Saving..."
+                      : (
+                        <>
+                          <Save size={16} />
+                          Save Slide
+                        </>
+                      )}
                   </button>
+
                 </div>
 
-                {/* Right Side - Image Upload */}
                 <div>
                   <label className="block text-sm font-medium mb-2">
                     Upload Image
@@ -138,7 +290,7 @@ function AdminModeWork() {
                       type="file"
                       accept="image/*"
                       onChange={(e) =>
-                        handleImageUpload(slide.id, e.target.files[0])
+                        handleImageUpload(slide._id, e.target.files[0])
                       }
                       className="hidden"
                     />
@@ -153,12 +305,13 @@ function AdminModeWork() {
                       />
                     </div>
                   )}
-                </div>
 
+                </div>
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </div>
   );
