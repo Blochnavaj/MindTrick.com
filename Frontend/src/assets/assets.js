@@ -21,7 +21,7 @@ import s4 from '../assets/S4.svg'
 import s5 from '../assets/S5.svg'
 import s6 from '../assets/S6.svg'
 import s7 from '../assets/S7.svg'
- 
+import logo from '../assets/logo.png'
 export const  assets = {
    hero,
    picture,
@@ -33,7 +33,8 @@ export const  assets = {
    service5,
    service6,service7,service8,service9,
    testi1,testi2,testi3,testi4,
-   s1,s2,s3,s4,s5,s6,s7
+   s1,s2,s3,s4,s5,s6,s7,
+   logo
 }
 
 
