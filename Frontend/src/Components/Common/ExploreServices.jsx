@@ -1,20 +1,23 @@
- import React from "react";
-import { assets } from "../../assets/assets";
-
-const services = [
-  { title: "Individual Counseling", icon: assets.service1 },
-  { title: "Group Counseling", icon: assets.service2 },
-  { title: "Family & Couple Counseling", icon: assets.service3 },
-  { title: "Anxiety, Stress & Anger Management", icon: assets.service4 },
-  { title: "Career & Academic Counseling", icon: assets.service5 },
-  { title: "Workplace Mental Health Service", icon: assets.service6 },
-  { title: "Mental Health Assessment", icon: assets.service7 },
-  { title: "Workshops & Seminars", icon: assets.service8 },
-  { title: "Depression, OCD & Trauma Management", icon: assets.service9 },
-  { title: "Productivity & Time Management", icon: assets.service10 },
-];
+ import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 function ExploreServices() {
+  const [services, setServices] = useState([]);
+  const API = "http://localhost:3000/api/services";
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const res = await axios.get(API);
+        setServices(res.data);
+      } catch (error) {
+        console.error("Failed to fetch services", error);
+      }
+    };
+
+    fetchServices();
+  }, []);
+
   return (
     <section className="bg-[#f5fbff] py-20">
       <div className="max-w-7xl mx-auto px-6">
@@ -23,21 +26,19 @@ function ExploreServices() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {services.map((service, index) => (
+          {services.map((service) => (
             <div
-              key={index}
+              key={service._id}
               className="group bg-white rounded-2xl p-6 text-center shadow-sm
               hover:shadow-xl transition-all duration-300
               hover:-translate-y-2 cursor-pointer relative overflow-hidden"
             >
-              {/* Gradient Glow */}
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100
                 transition duration-300 bg-gradient-to-br
                 from-blue-50 to-cyan-50"
               />
 
-              {/* Icon */}
               <div className="relative z-10 flex justify-center mb-4">
                 <div
                   className="w-14 h-14 rounded-full bg-blue-100
@@ -47,17 +48,15 @@ function ExploreServices() {
                   <img
                     src={service.icon}
                     alt={service.title}
-                    className="w-7 h-7"
+                    className="w-7 h-7 object-contain"
                   />
                 </div>
               </div>
 
-              {/* Text */}
               <p className="relative z-10 text-sm font-medium text-gray-700 leading-snug">
                 {service.title}
               </p>
 
-              {/* Bottom Accent Line */}
               <div
                 className="absolute bottom-0 left-0 h-[3px] w-0
                 bg-blue-600 group-hover:w-full transition-all duration-300"

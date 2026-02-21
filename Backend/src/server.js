@@ -6,6 +6,7 @@ import router from './routes/authRoutes.js';
 import AdminRouter from './routes/adminRoutes.js';
 import logoRouter from './routes/LogoRoutes.js';
 import ModeWorkRouter from './routes/howItWorksRoutes.js';
+import servicesRouter from './routes/ServiceRoutes.js';
 
 dotenv.config();
 
@@ -23,7 +24,8 @@ app.use("/api/" , router);
 app.use('/api/admin' , AdminRouter);
 app.use('/api/site', logoRouter); // logo change router 
 app.use('/api/how-it-works' , ModeWorkRouter) // mode of work api 
-
+app.use('/api/services', servicesRouter); // sevices icon api
+  
 const PORT = process.env.PORT || 4500;
 
 app.listen(PORT,() => {
