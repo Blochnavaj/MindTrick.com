@@ -7,6 +7,8 @@ import AdminRouter from './routes/adminRoutes.js';
 import logoRouter from './routes/LogoRoutes.js';
 import ModeWorkRouter from './routes/howItWorksRoutes.js';
 import servicesRouter from './routes/ServiceRoutes.js';
+import statRouter from './routes/statRoutes.js';
+import feedbackRouter from './routes/feedbackRoutes.js';
 
 dotenv.config();
 
@@ -25,6 +27,8 @@ app.use('/api/admin' , AdminRouter);
 app.use('/api/site', logoRouter); // logo change router 
 app.use('/api/how-it-works' , ModeWorkRouter) // mode of work api 
 app.use('/api/services', servicesRouter); // sevices icon api
+app.use('/api/stats' , statRouter); // stat icon api. 
+app.use('/api/feedback', feedbackRouter); //feedback endpoint. 
   
 const PORT = process.env.PORT || 4500;
 
