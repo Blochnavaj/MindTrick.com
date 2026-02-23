@@ -4,28 +4,34 @@ import AdminSidebar from "../Admin/AdminSidebar";
 
 function AdminLayout() {
   return (
-    <div className="flex bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900 min-h-screen">
+    <div className="flex min-h-screen bg-gray-50 text-gray-900">
+
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="flex-1 p-4 sm:p-8 overflow-auto">
-        {/* Header */}
-        <div className="mb-8 mt-4 lg:mt-0">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                <span className="text-sky-400">MindTRick</span> Admin Dashboard
-              </h1>
-              <p className="text-gray-600 mt-1">Manage your mental health platform</p>
-            </div>
-          </div>
-        </div>
+      <main className="flex-1 flex flex-col">
 
-        {/* Content Container */}
-        <div className="bg-white shadow-lg rounded-2xl p-4 sm:p-8 min-h-[70vh] w-full border border-gray-100">
-          {/* Dynamic page content */}
-          <Outlet />
+        {/* Mobile top spacing */}
+        <div className="lg:hidden h-16" />
+
+        <div className="flex-1 px-4 sm:px-6 lg:px-10 py-6 max-w-screen-2xl mx-auto w-full">
+
+          {/* Page Header */}
+          <div className="mb-6 lg:mb-10">
+            <h1 className="text-2xl md:text-3xl xl:text-4xl font-bold tracking-tight">
+              <span className="text-sky-500">MindTRick</span> Admin Dashboard
+            </h1>
+            <p className="text-gray-600 mt-2 text-sm md:text-base">
+              Manage your mental health platform
+            </p>
+          </div>
+
+          {/* Content Card */}
+          <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 lg:p-8 min-h-[70vh]">
+            <Outlet />
+          </div>
+
         </div>
       </main>
     </div>

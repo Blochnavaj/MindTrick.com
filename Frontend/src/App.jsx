@@ -19,6 +19,7 @@ import ServicesIcon from './Components/Admin/ServicesIcon'
 import TestimonialsIcons from './Components/Admin/TestimonialsIcons'
 import FeedbackSection from './Components/Admin/FeedbackSection'
 import AdminRoute from './routes/AdminRoute'
+import AdminFAQAdd from './Components/Admin/AdminFAQAdd'
 import { Toaster } from 'react-hot-toast'
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
           <Route path='services-icons' element={<ServicesIcon/>} />
           <Route path='testimonials-icons' element={<TestimonialsIcons/>} />
           <Route path='feedback-section' element={<FeedbackSection/>} />
+          <Route path='faq-add' element={<AdminFAQAdd/>} /> 
 
           <Route path="website/about" element={<AdminAbout />} />
           <Route path="website/contact" element={<AdminContact />} />
