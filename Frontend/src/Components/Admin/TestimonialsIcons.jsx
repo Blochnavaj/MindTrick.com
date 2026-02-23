@@ -117,92 +117,110 @@ function TestimonialsIcons() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-gray-100 p-8">
-      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+     <div className="w-full">
 
-        <div className="flex justify-between mb-8">
-          <h2 className="text-2xl font-bold">
-            Manage Statistics
-          </h2>
+    <div className="max-w-7xl mx-auto bg-white rounded-xl lg:rounded-2xl shadow-sm lg:shadow-md p-4 sm:p-6 lg:p-10">
 
-          <button
-            onClick={addStat}
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl"
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 lg:mb-8">
+        <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold">
+          Manage Statistics
+        </h2>
+
+        <button
+          onClick={addStat}
+          className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg transition w-full sm:w-auto text-sm sm:text-base"
+        >
+          <Plus size={18} />
+          Add Stat
+        </button>
+      </div>
+
+      {/* Responsive Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
+
+        {stats.map((stat, index) => (
+          <div
+            key={stat._id}
+            className="border rounded-xl lg:rounded-2xl p-4 sm:p-5 bg-gray-50 shadow-sm flex flex-col transition hover:shadow-md"
           >
-            <Plus size={18} />
-            Add Stat
-          </button>
-        </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {stats.map((stat) => (
-            <div
-              key={stat._id}
-              className="border rounded-xl p-6 bg-gray-50"
-            >
-              <div className="flex justify-between mb-4">
-                <h3 className="font-semibold">Stat</h3>
+            {/* Top Section */}
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-semibold text-sm sm:text-base">
+                Stat {index + 1}
+              </h3>
 
-                {!stat.newStat && (
-                  <button
-                    onClick={() => deleteStat(stat._id)}
-                    className="text-red-500"
-                  >
-                    {loadingId === stat._id ? "..." : <Trash2 size={16} />}
-                  </button>
-                )}
-              </div>
+              {!stat.newStat && (
+                <button
+                  onClick={() => deleteStat(stat._id)}
+                  className="text-red-500 hover:text-red-700 transition"
+                >
+                  {loadingId === stat._id ? "..." : <Trash2 size={16} />}
+                </button>
+              )}
+            </div>
 
+            {/* Title */}
+            <input
+              type="text"
+              value={stat.title}
+              onChange={(e) =>
+                handleChange(stat._id, "title", e.target.value)
+              }
+              placeholder="Title"
+              className="w-full border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-sky-500 outline-none mb-3"
+            />
+
+            {/* Description */}
+            <textarea
+              value={stat.desc}
+              onChange={(e) =>
+                handleChange(stat._id, "desc", e.target.value)
+              }
+              placeholder="Description"
+              rows="3"
+              className="w-full border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-sky-500 outline-none mb-3"
+            />
+
+            {/* Upload Section */}
+            <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 sm:p-5 cursor-pointer hover:border-sky-500 transition text-center mb-3">
+              <Upload size={18} />
+              <span className="text-xs mt-1 text-gray-600">
+                Upload Image
+              </span>
               <input
-                type="text"
-                value={stat.title}
+                type="file"
+                hidden
                 onChange={(e) =>
-                  handleChange(stat._id, "title", e.target.value)
+                  handleImageUpload(stat._id, e.target.files[0])
                 }
-                placeholder="Title"
-                className="w-full border rounded p-2 mb-3"
               />
+            </label>
 
-              <textarea
-                value={stat.desc}
-                onChange={(e) =>
-                  handleChange(stat._id, "desc", e.target.value)
-                }
-                placeholder="Description"
-                className="w-full border rounded p-2 mb-3"
-              />
-
-              <label className="flex flex-col items-center border-dashed border-2 p-4 rounded cursor-pointer mb-3">
-                <Upload size={18} />
-                <span className="text-xs">Upload Image</span>
-                <input
-                  type="file"
-                  hidden
-                  onChange={(e) =>
-                    handleImageUpload(stat._id, e.target.files[0])
-                  }
-                />
-              </label>
-
-              {stat.image && (
+            {stat.image && (
+              <div className="flex justify-center mb-3">
                 <img
                   src={stat.image}
                   alt="preview"
-                  className="h-14 mx-auto mb-3"
+                  className="h-14 sm:h-16 object-contain rounded"
                 />
-              )}
+              </div>
+            )}
 
-              <button
-                onClick={() => handleSave(stat)}
-                className="w-full bg-green-600 text-white py-2 rounded"
-              >
-                {loadingId === stat._id ? "Saving..." : "Save"}
-              </button>
-            </div>
-          ))}
-        </div>
+            {/* Save Button */}
+            <button
+              onClick={() => handleSave(stat)}
+              className="mt-auto w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition text-sm sm:text-base"
+            >
+              {loadingId === stat._id ? "Saving..." : "Save"}
+            </button>
+
+          </div>
+        ))}
       </div>
     </div>
+  </div>
   );
 }
 

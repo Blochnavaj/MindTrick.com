@@ -9,6 +9,7 @@ import ModeWorkRouter from './routes/howItWorksRoutes.js';
 import servicesRouter from './routes/ServiceRoutes.js';
 import statRouter from './routes/statRoutes.js';
 import feedbackRouter from './routes/feedbackRoutes.js';
+import faqRouter from './routes/FAQRoutes.js'
 
 dotenv.config();
 
@@ -29,6 +30,7 @@ app.use('/api/how-it-works' , ModeWorkRouter) // mode of work api
 app.use('/api/services', servicesRouter); // sevices icon api
 app.use('/api/stats' , statRouter); // stat icon api. 
 app.use('/api/feedback', feedbackRouter); //feedback endpoint. 
+app.use('/api', faqRouter); //faq endpoint. 
   
 const PORT = process.env.PORT || 4500;
 
