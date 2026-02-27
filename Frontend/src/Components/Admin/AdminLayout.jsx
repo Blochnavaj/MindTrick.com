@@ -4,15 +4,15 @@ import AdminSidebar from "../Admin/AdminSidebar";
 
 function AdminLayout() {
   return (
-    <div className="flex min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-gray-50 text-gray-900">
 
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col">
+      <main className="lg:ml-72 min-h-screen flex flex-col transition-all duration-300">
 
-        {/* Mobile top spacing */}
+        {/* Mobile Top Spacing (because sidebar becomes top bar) */}
         <div className="lg:hidden h-16" />
 
         <div className="flex-1 px-4 sm:px-6 lg:px-10 py-6 max-w-screen-2xl mx-auto w-full">
