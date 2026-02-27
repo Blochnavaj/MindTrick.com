@@ -87,10 +87,10 @@ function AdminSidebar() {
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 z-50 h-full w-72 bg-white shadow-lg
+          fixed top-0 left-0 z-50 h-screen w-72 bg-white shadow-lg
           transform transition-transform duration-300
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:translate-x-0 lg:static lg:flex-shrink-0
+          lg:translate-x-0
         `}
       >
         {/* Desktop Logo */}
@@ -102,10 +102,11 @@ function AdminSidebar() {
         {/* Mobile spacing */}
         <div className="lg:hidden h-16" />
 
-        {/* Scrollable Nav */}
-        <div className="flex flex-col h-[calc(100%-120px)] overflow-y-auto">
+        {/* Main Container */}
+        <div className="flex flex-col  ">
 
-          <nav className="mt-4 flex-1">
+          {/* Scrollable Nav */}
+          <nav className="mt-4 flex-1 overflow-y-auto">
             {navLinks.map((item, index) => {
               const Icon = item.icon;
 
@@ -170,8 +171,8 @@ function AdminSidebar() {
             })}
           </nav>
 
-          {/* Logout */}
-          <div className="px-6 py-4 border-t">
+          {/* Logout Section */}
+          <div className="px-6 py-4 border-t mt-auto">
             <button
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white py-2 rounded-lg transition"
@@ -180,6 +181,7 @@ function AdminSidebar() {
               Log Out
             </button>
           </div>
+
         </div>
       </aside>
     </>

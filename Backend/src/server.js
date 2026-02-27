@@ -10,6 +10,7 @@ import servicesRouter from './routes/ServiceRoutes.js';
 import statRouter from './routes/statRoutes.js';
 import feedbackRouter from './routes/feedbackRoutes.js';
 import faqRouter from './routes/FAQRoutes.js'
+import servicesDetailsRouter from './routes/serviceDetailsRoutes.js';
 
 dotenv.config();
 
@@ -31,6 +32,7 @@ app.use('/api/services', servicesRouter); // sevices icon api
 app.use('/api/stats' , statRouter); // stat icon api. 
 app.use('/api/feedback', feedbackRouter); //feedback endpoint. 
 app.use('/api', faqRouter); //faq endpoint. 
+app.use('/api/services', servicesDetailsRouter); // services details endpoint.
   
 const PORT = process.env.PORT || 4500;
 
