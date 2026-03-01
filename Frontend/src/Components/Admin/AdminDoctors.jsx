@@ -1,31 +1,44 @@
- import React, { useState } from "react";
+ import React, { useState, useEffect } from "react";
 import { Upload, Plus, Trash2, Save } from "lucide-react";
+import axios from "axios";
+import toast from "react-hot-toast";
+
+const API = import.meta.env.VITE_API_BASE_URL;
 
 function AdminDoctors() {
   const [doctor, setDoctor] = useState({
-    name: "Dr. Ananya Sharma",
-    designation: "Senior Clinical Psychologist",
-    experience: "15+ Years",
-    fee: "₹1,200 / Session",
-    languages: "Hindi, Gujarati, English",
-    availability: "Appointment Based Only",
+    name: "",
+    designation: "",
+    experience: "",
+    fee: "",
+    languages: "",
+    availability: "",
     about1: "",
     about2: "",
     phone: "",
     email: "",
     location: "",
     image: "",
-    specializations: [
-      "Anxiety & Panic Disorders",
-      "Depression Counseling",
-    ],
-    education: [
-      {
-        title: "M.Phil in Clinical Psychology",
-        institute: "Gujarat University",
-      },
-    ],
+    specializations: [],
+    education: [],
   });
+
+  const [imageFile, setImageFile] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  // ✅ Fetch doctor on load
+  useEffect(() => {
+    const fetchDoctor = async () => {
+      try {
+        const res = await axios.get(`${API}/api/doctor`);
+        setDoctor(res.data);
+      } catch (error) {
+        toast.error("Failed to load doctor data");
+      }
+    };
+
+    fetchDoctor();
+  }, []);
 
   // Handle input change
   const handleChange = (field, value) => {
@@ -35,8 +48,11 @@ function AdminDoctors() {
   // Handle image upload
   const handleImageUpload = (file) => {
     if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setDoctor({ ...doctor, image: imageUrl });
+      setImageFile(file);
+      setDoctor({
+        ...doctor,
+        image: URL.createObjectURL(file),
+      });
     }
   };
 
@@ -78,30 +94,52 @@ function AdminDoctors() {
     setDoctor({ ...doctor, education: updated });
   };
 
+  // ✅ Save Doctor API
+  const handleSave = async () => {
+    try {
+      setLoading(true);
+
+      const formData = new FormData();
+
+      Object.keys(doctor).forEach((key) => {
+        if (key === "specializations" || key === "education") {
+          formData.append(key, JSON.stringify(doctor[key]));
+        } else if (key !== "image") {
+          formData.append(key, doctor[key]);
+        }
+      });
+
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+
+      await axios.put(`${API}/api/doctor`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      toast.success("Doctor profile updated successfully 🚀");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to update doctor profile");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 p-4 md:p-8">
       <div className="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl p-6 md:p-10">
 
-        {/* Header */}
         <h2 className="text-2xl md:text-3xl font-bold mb-6">
           Manage Doctor Profile
         </h2>
 
-        {/* Special Note */}
-        <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-lg mb-8">
-          <p className="text-blue-900 font-semibold">
-            ⚠ Important Note:
-          </p>
-          <p className="text-slate-700 text-sm mt-1">
-            Any changes made here will automatically update and reflect on the
-            frontend Doctor Profile page of your website. Please review all
-            details carefully before saving.
-          </p>
-        </div>
-
         {/* Image Upload */}
         <div className="mb-10">
           <label className="block font-semibold mb-2">Doctor Image</label>
+
           <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer hover:border-blue-500 transition">
             <Upload className="w-8 h-8 text-gray-500 mb-2" />
             <span className="text-sm text-gray-600">
@@ -126,65 +164,42 @@ function AdminDoctors() {
           )}
         </div>
 
-        {/* Basic Info Grid */}
+        {/* Basic Info */}
         <div className="grid md:grid-cols-2 gap-6 mb-10">
-          <input
-            type="text"
-            value={doctor.name}
-            onChange={(e) => handleChange("name", e.target.value)}
-            placeholder="Doctor Name"
-            className="border rounded-lg p-3"
-          />
-          <input
-            type="text"
-            value={doctor.designation}
-            onChange={(e) => handleChange("designation", e.target.value)}
-            placeholder="Designation"
-            className="border rounded-lg p-3"
-          />
-          <input
-            type="text"
-            value={doctor.experience}
-            onChange={(e) => handleChange("experience", e.target.value)}
-            placeholder="Experience"
-            className="border rounded-lg p-3"
-          />
-          <input
-            type="text"
-            value={doctor.fee}
-            onChange={(e) => handleChange("fee", e.target.value)}
-            placeholder="Consultation Fee"
-            className="border rounded-lg p-3"
-          />
-          <input
-            type="text"
-            value={doctor.languages}
-            onChange={(e) => handleChange("languages", e.target.value)}
-            placeholder="Languages"
-            className="border rounded-lg p-3"
-          />
-          <input
-            type="text"
-            value={doctor.availability}
-            onChange={(e) => handleChange("availability", e.target.value)}
-            placeholder="Availability"
-            className="border rounded-lg p-3"
-          />
+          {[
+            "name",
+            "designation",
+            "experience",
+            "fee",
+            "languages",
+            "availability",
+            "phone",
+            "email",
+            "location",
+          ].map((field) => (
+            <input
+              key={field}
+              type="text"
+              value={doctor[field] || ""}
+              onChange={(e) => handleChange(field, e.target.value)}
+              placeholder={field}
+              className="border rounded-lg p-3"
+            />
+          ))}
         </div>
 
-        {/* About Section */}
+        {/* About */}
         <div className="mb-10">
-          <h3 className="font-semibold mb-3">About Doctor</h3>
           <textarea
             rows="4"
-            value={doctor.about1}
+            value={doctor.about1 || ""}
             onChange={(e) => handleChange("about1", e.target.value)}
             placeholder="About paragraph 1"
             className="w-full border rounded-lg p-3 mb-4"
           />
           <textarea
             rows="4"
-            value={doctor.about2}
+            value={doctor.about2 || ""}
             onChange={(e) => handleChange("about2", e.target.value)}
             placeholder="About paragraph 2"
             className="w-full border rounded-lg p-3"
@@ -193,8 +208,7 @@ function AdminDoctors() {
 
         {/* Specializations */}
         <div className="mb-10">
-          <h3 className="font-semibold mb-3">Specializations</h3>
-          {doctor.specializations.map((item, index) => (
+          {doctor.specializations?.map((item, index) => (
             <div key={index} className="flex gap-3 mb-3">
               <input
                 type="text"
@@ -223,8 +237,7 @@ function AdminDoctors() {
 
         {/* Education */}
         <div className="mb-10">
-          <h3 className="font-semibold mb-3">Education & Certifications</h3>
-          {doctor.education.map((edu, index) => (
+          {doctor.education?.map((edu, index) => (
             <div key={index} className="grid md:grid-cols-2 gap-4 mb-4">
               <input
                 type="text"
@@ -232,7 +245,7 @@ function AdminDoctors() {
                 onChange={(e) =>
                   updateEducation(index, "title", e.target.value)
                 }
-                placeholder="Degree / Certification"
+                placeholder="Degree"
                 className="border rounded-lg p-3"
               />
               <input
@@ -255,10 +268,14 @@ function AdminDoctors() {
           </button>
         </div>
 
-        {/* Save Button */}
-        <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition">
+        {/* Save */}
+        <button
+          onClick={handleSave}
+          disabled={loading}
+          className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition"
+        >
           <Save className="inline mr-2" size={18} />
-          Save Doctor Profile
+          {loading ? "Saving..." : "Save Doctor Profile"}
         </button>
 
       </div>
