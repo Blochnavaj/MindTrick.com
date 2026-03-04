@@ -32,7 +32,14 @@ const navLinks = [
     label: "Page Content",
     icon: FileText,
     children: [
-      { label: "About Page", to: "/admin/website/about" },
+      {
+        label: "About Page",
+        children: [
+          { label: "Our Mission", to: "/admin/website/about/mission" },
+          { label: "Seminar", to: "/admin/website/about/seminar" },
+          { label: "Gallery", to: "/admin/website/about/gallery" },
+        ],
+      },
       { label: "Contact Page", to: "/admin/website/contact" },
       { label: "Services Page", to: "/admin/website/services" },
       { label: "Doctor Details", to: "/admin/website/psychologists" },
@@ -64,6 +71,59 @@ function AdminSidebar() {
 
   const handleLogout = () => {
     navigate("/");
+  };
+
+  // ✅ Recursive function (UI same, nesting supported)
+  const renderMenu = (items, parentKey = "") => {
+    return items.map((item, index) => {
+      const key = parentKey + item.label + index;
+      const Icon = item.icon;
+
+      if (item.children) {
+        return (
+          <div key={key}>
+            <button
+              onClick={() => toggleMenu(key)}
+              className="w-full flex items-center justify-between px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            >
+              <div className="flex items-center gap-3">
+                {Icon && <Icon size={20} />}
+                {item.label}
+              </div>
+
+              <ChevronDown
+                size={16}
+                className={`transition-transform ${
+                  openMenus[key] ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {openMenus[key] && (
+              <div className="ml-10 border-l border-gray-200">
+                {renderMenu(item.children, key)}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      return (
+        <NavLink
+          key={key}
+          to={item.to}
+          className={({ isActive }) =>
+            `block px-4 py-2 text-sm ${
+              isActive
+                ? "text-sky-600 font-medium bg-sky-50"
+                : "text-gray-600 hover:bg-gray-100"
+            }`
+          }
+        >
+          {item.label}
+        </NavLink>
+      );
+    });
   };
 
   return (
@@ -99,79 +159,14 @@ function AdminSidebar() {
           <span className="text-xs text-gray-500">Admin Panel</span>
         </div>
 
-        {/* Mobile spacing */}
         <div className="lg:hidden h-16" />
 
-        {/* Main Container */}
-        <div className="flex flex-col  ">
-
-          {/* Scrollable Nav */}
+        <div className="flex flex-col">
           <nav className="mt-4 flex-1 overflow-y-auto">
-            {navLinks.map((item, index) => {
-              const Icon = item.icon;
-
-              if (item.children) {
-                return (
-                  <div key={index}>
-                    <button
-                      onClick={() => toggleMenu(item.label)}
-                      className="w-full flex items-center justify-between px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon size={20} />
-                        {item.label}
-                      </div>
-                      <ChevronDown
-                        size={16}
-                        className={`transition-transform ${
-                          openMenus[item.label] ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    {openMenus[item.label] && (
-                      <div className="ml-10 border-l border-gray-200">
-                        {item.children.map((child, i) => (
-                          <NavLink
-                            key={i}
-                            to={child.to}
-                            className={({ isActive }) =>
-                              `block px-4 py-2 text-sm ${
-                                isActive
-                                  ? "text-sky-600 font-medium bg-sky-50"
-                                  : "text-gray-600 hover:bg-gray-100"
-                              }`
-                            }
-                          >
-                            {child.label}
-                          </NavLink>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <NavLink
-                  key={index}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-6 py-3 text-sm font-medium ${
-                      isActive
-                        ? "bg-sky-50 text-sky-600 border-l-4 border-sky-500"
-                        : "text-gray-700 hover:bg-gray-100"
-                    }`
-                  }
-                >
-                  <Icon size={20} />
-                  {item.label}
-                </NavLink>
-              );
-            })}
+            {renderMenu(navLinks)}
           </nav>
 
-          {/* Logout Section */}
+          {/* Logout */}
           <div className="px-6 py-4 border-t mt-auto">
             <button
               onClick={handleLogout}
@@ -181,7 +176,6 @@ function AdminSidebar() {
               Log Out
             </button>
           </div>
-
         </div>
       </aside>
     </>
