@@ -1,7 +1,25 @@
- import React from "react";
+ import React, { useEffect, useState } from "react";
 import { Facebook, Youtube, Linkedin } from "lucide-react";
+import axios from "axios";
 
 function Footer() {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_BASE_URL}/api/settings`
+        );
+        setSettings(res.data);
+      } catch (error) {
+        console.error("Failed to fetch settings:", error);
+      }
+    };
+
+    fetchSettings();
+  }, []);
+
   return (
     <footer className="bg-gray-50 border-t">
       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -43,33 +61,67 @@ function Footer() {
             <h3 className="text-gray-900 font-semibold">Connect With Us</h3>
 
             <div className="flex gap-4">
-              <a className="p-2 rounded-full bg-white shadow hover:bg-indigo-50">
-                <Facebook className="w-5 h-5 text-indigo-600" />
-              </a>
-              <a className="p-2 rounded-full bg-white shadow hover:bg-indigo-50">
-                <Youtube className="w-5 h-5 text-red-600" />
-              </a>
-              <a className="p-2 rounded-full bg-white shadow hover:bg-indigo-50">
-                <Linkedin className="w-5 h-5 text-blue-600" />
-              </a>
+
+              {/* Facebook */}
+              {settings?.socialLinks?.facebook && (
+                <a
+                  href={settings.socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-white shadow hover:bg-indigo-50"
+                >
+                  <Facebook className="w-5 h-5 text-indigo-600" />
+                </a>
+              )}
+
+              {/* Youtube */}
+              {settings?.socialLinks?.youtube && (
+                <a
+                  href={settings.socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-white shadow hover:bg-indigo-50"
+                >
+                  <Youtube className="w-5 h-5 text-red-600" />
+                </a>
+              )}
+
+              {/* LinkedIn */}
+              {settings?.socialLinks?.linkedin && (
+                <a
+                  href={settings.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-white shadow hover:bg-indigo-50"
+                >
+                  <Linkedin className="w-5 h-5 text-blue-600" />
+                </a>
+              )}
+
             </div>
 
-            <button className="mt-4 w-fit px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition">
-              Call Now: (+880) 1774-848960
-            </button>
+            {/* Dynamic CTA Button */}
+            <a
+              href={`tel:${settings?.phonePrimary}`}
+              className="mt-4 w-fit px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition"
+            >
+              {settings?.consultationCTA
+                ? settings.consultationCTA
+                : `Call Now: ${settings?.phonePrimary || ""}`}
+            </a>
+
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
       <div className="border-t bg-white">
-      <div className="max-w-7xl mx-auto px-6 py-4 text-center text-sm text-gray-500">
-  © 2025 Mindful Insights. All rights reserved. | Privacy Policy | Terms of Use
-  <span className="block mt-1 text-xs text-gray-400">
-    Website designed by Navaz Bloch
-  </span>
-</div>
-
+        <div className="max-w-7xl mx-auto px-6 py-4 text-center text-sm text-gray-500">
+          © 2025 Mindful Insights. All rights reserved. | Privacy Policy | Terms of Use
+          <span className="block mt-1 text-xs text-gray-400">
+            Website designed by Navaz Bloch
+          </span>
+        </div>
       </div>
     </footer>
   );

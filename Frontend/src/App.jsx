@@ -23,6 +23,7 @@ import AdminFAQAdd from './Components/Admin/AdminFAQAdd'
 import AdminOurMission from './Components/Admin/AdminOurMission'
 import AdminSeminar from './Components/Admin/AdminSeminar'
 import AdminGallery from './Components/Admin/AdminGallery'
+import WebsiteSetting from './Components/Admin/WebsiteSetting'
 import { Toaster } from 'react-hot-toast'
 function App() {
   return (
@@ -57,6 +58,7 @@ function App() {
           <Route path="website/contact" element={<AdminContact />} />
           <Route path="website/services" element={<AdminServices />} />
           <Route path="website/psychologists" element={<AdminDoctors />} />
+          <Route path="website-setting" element={<WebsiteSetting />} />
 
         </Route>
         </Route>
