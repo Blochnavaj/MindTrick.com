@@ -5,15 +5,22 @@ import toast from "react-hot-toast";
 
 function ServicesIcon() {
   const [services, setServices] = useState([]);
-  const API = `${import.meta.env.VITE_API_URL}/api/services`;
+  const API = `${import.meta.env.VITE_API_BASE_URL}/api/services`;
 
   /* =================FETCH SERVICES ================= */
   const fetchServices = async () => {
     try {
       const res = await axios.get(API);
-      setServices(res.data);
+      if (Array.isArray(res.data)) {
+        setServices(res.data);
+      } else if (res.data && Array.isArray(res.data.data)) {
+        setServices(res.data.data);
+      } else {
+        setServices([]);
+      }
     } catch (error) {
       toast.error("Failed to load services");
+      setServices([]);
     }
   };
 
@@ -24,7 +31,7 @@ function ServicesIcon() {
   /* ================= ADD NEW EMPTY CARD ================= */
   const addService = () => {
     setServices([
-      ...services,
+      ...(Array.isArray(services) ? services : []),
       { _id: Date.now(), title: "", icon: "", new: true },
     ]);
   };
@@ -69,7 +76,7 @@ function ServicesIcon() {
   const deleteService = async (id, isNew) => {
     try {
       if (isNew) {
-        setServices(services.filter((s) => s._id !== id));
+        setServices((Array.isArray(services) ? services : []).filter((s) => s._id !== id));
         return;
       }
 
@@ -104,7 +111,7 @@ function ServicesIcon() {
         {/* Responsive Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
 
-          {services.map((service, index) => (
+          {(Array.isArray(services) ? services : []).map((service, index) => (
             <div
               key={service._id}
               className="border rounded-xl lg:rounded-2xl p-4 sm:p-5 bg-gray-50 shadow-sm flex flex-col transition hover:shadow-md"

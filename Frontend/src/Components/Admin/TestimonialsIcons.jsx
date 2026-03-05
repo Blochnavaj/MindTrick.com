@@ -11,7 +11,7 @@ function TestimonialsIcons() {
   // Fetch all stats"http://localhost:3000/api/stats"
   const fetchStats = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/stats`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/stats`);
       setStats(res.data);
     } catch (error) {
       toast.error("Failed to fetch stats");
@@ -76,13 +76,13 @@ function TestimonialsIcons() {
 
       if (stat.newStat) {
         await axios.post(
-          `${import.meta.env.VITE_API_URL}/api/stats`,
+          `${import.meta.env.VITE_API_BASE_URL}/api/stats`,
           formData
         );
         toast.success("Stat created successfully");
       } else {
         await axios.put(
-          `${import.meta.env.VITE_API_URL}/api/stats/${stat._id}`,
+          `${import.meta.env.VITE_API_BASE_URL}/api/stats/${stat._id}`,
           formData
         );
         toast.success("Stat updated successfully");
@@ -101,7 +101,7 @@ function TestimonialsIcons() {
     try {
       setLoadingId(id);
       await axios.delete(
-        `${import.meta.env.VITE_API_URL}/api/stats/${id}`
+        `${import.meta.env.VITE_API_BASE_URL}/api/stats/${id}`
       );
       toast.success("Deleted successfully");
       fetchStats();

@@ -29,7 +29,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <Toaster position="top-right" reverseOrder={false} /> 
+      <Toaster position="top-right" reverseOrder={false} />
       <Routes>
 
         <Route path='/' element={<UserLayout />}>
@@ -41,26 +41,26 @@ function App() {
         </Route>
 
         {/* Admin Routes */}
-        <Route element={<AdminRoute/>} >
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="mode-work" element={<AdminModeWork />} />
-          <Route path="logo" element={<AdminChangeLogo />} />
-          <Route path='services-icons' element={<ServicesIcon/>} />
-          <Route path='testimonials-icons' element={<TestimonialsIcons/>} />
-          <Route path='feedback-section' element={<FeedbackSection/>} />
-          <Route path='faq-add' element={<AdminFAQAdd/>} /> 
+        <Route element={<AdminRoute />} >
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="mode-work" element={<AdminModeWork />} />
+            <Route path="logo" element={<AdminChangeLogo />} />
+            <Route path='services-icons' element={<ServicesIcon />} />
+            <Route path='testimonials-icons' element={<TestimonialsIcons />} />
+            <Route path='feedback-section' element={<FeedbackSection />} />
+            <Route path='faq-add' element={<AdminFAQAdd />} />
 
-          <Route path="website/about" element={<AdminAbout />} />
-          <Route path='website/about/mission' element={<AdminOurMission />} />  
+            <Route path="website/about" element={<AdminAbout />} />
+            <Route path='website/about/mission' element={<AdminOurMission />} />
             <Route path='website/about/seminar' element={<AdminSeminar />} />
             <Route path='website/about/gallery' element={<AdminGallery />} />
-          <Route path="website/contact" element={<AdminContact />} />
-          <Route path="website/services" element={<AdminServices />} />
-          <Route path="website/psychologists" element={<AdminDoctors />} />
-          <Route path="website-setting" element={<WebsiteSetting />} />
+            <Route path="website/contact" element={<AdminContact />} />
+            <Route path="website/services" element={<AdminServices />} />
+            <Route path="website/psychologists" element={<AdminDoctors />} />
+            <Route path="website-setting" element={<WebsiteSetting />} />
 
-        </Route>
+          </Route>
         </Route>
       </Routes>
     </>

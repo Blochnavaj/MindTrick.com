@@ -96,7 +96,7 @@ export const deleteStat = async (req, res) => {
 /* ---------------- GET ALL stat ---------------- */
 export const getAllStats = async (req, res) => {
   try {
-    const stats = await StatModel.find().sort({ createdAt: -1 });
+    const stats = await StatModel.find().sort({ createdAt: 1 });
 
     res.status(200).json(stats);
   } catch (error) {

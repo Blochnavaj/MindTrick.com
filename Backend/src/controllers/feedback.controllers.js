@@ -1,4 +1,4 @@
- import feedbackModel from "../Model/feedback.model.js";
+import feedbackModel from "../Model/feedback.model.js";
 
 /* ---------------- Create Feedback---------------- */
 export const createFeedback = async (req, res) => {
@@ -69,7 +69,7 @@ export const deleteFeedback = async (req, res) => {
 /* ----------------  Get ALL Feedback---------------- */
 export const getAllFeedback = async (req, res) => {
   try {
-    const feedback = await feedbackModel.find().sort({ _id: -1 });
+    const feedback = await feedbackModel.find().sort({ _id: 1 });
 
     res.status(200).json(feedback);
   } catch (error) {

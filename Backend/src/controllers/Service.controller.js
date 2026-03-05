@@ -20,7 +20,7 @@ export const createService = async (req, res) => {
 
 export const getServices = async (req, res) => {
   try {
-    const services = await Service.find().sort({ createdAt: -1 });
+    const services = await Service.find().sort({ createdAt: 1 });
     res.json(services);
   } catch (error) {
     res.status(500).json({ error: error.message });
