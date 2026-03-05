@@ -1,8 +1,26 @@
-import React from "react";
+ import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 function Consultation() {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_BASE_URL}/api/settings`
+        );
+        setSettings(res.data);
+      } catch (error) {
+        console.error("Failed to fetch settings:", error);
+      }
+    };
+
+    fetchSettings();
+  }, []);
+
   return (
-    <section   className="  py-20 px-6 md:px-16">
+    <section className="py-20 px-6 md:px-16">
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}
@@ -20,7 +38,6 @@ function Consultation() {
 
           {/* ================= FORM SECTION ================= */}
           <div className="lg:col-span-2 bg-white rounded-3xl shadow-xl p-8">
-
             <h3 className="text-2xl font-semibold mb-6 text-gray-800">
               Request Your Case Evaluation
             </h3>
@@ -30,7 +47,6 @@ function Consultation() {
               method="POST"
               className="space-y-6"
             >
-              {/* Web3Forms Key */}
               <input
                 type="hidden"
                 name="access_key"
@@ -88,11 +104,10 @@ function Consultation() {
                 type="submit"
                 className="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-full font-semibold shadow-lg"
               >
-                Get My Consultation
+                {settings?.consultationCTA || "Get My Consultation"}
               </button>
             </form>
           </div>
-
 
           {/* ================= RIGHT SIDE ================= */}
           <div className="space-y-8">
@@ -104,14 +119,17 @@ function Consultation() {
               </h3>
 
               <div className="space-y-4 text-gray-600">
-                <p>📞 +91 98765 43210</p>
-                <p>📧 mindfulnessinsights@gmail.com</p>
-                <p>⏰ Available 24/7</p>
+                <p>📞 {settings?.phonePrimary}</p>
+                <p>📧 {settings?.email}</p>
+                <p>⏰ {settings?.availability}</p>
               </div>
 
-              <button className="mt-6 w-full bg-blue-600 text-white py-3 rounded-full hover:bg-blue-700 transition">
-                Call Now For Free Consultation
-              </button>
+              <a
+                href={`tel:${settings?.phonePrimary}`}
+                className="mt-6 block text-center w-full bg-blue-600 text-white py-3 rounded-full hover:bg-blue-700 transition"
+              >
+                {settings?.consultationCTA || "Call Now For Free Consultation"}
+              </a>
             </div>
 
             {/* Why Choose Us */}
@@ -121,10 +139,9 @@ function Consultation() {
               </h3>
 
               <ul className="space-y-4 text-gray-600">
-                <li>✔ 05+ Years of Experience</li>
-                <li>✔ Confidential & Secure</li>
-                <li>✔ 24/7 Emergency Support</li>
-                <li>✔ Seminar and Workshops</li>
+                {settings?.whyChooseUs?.map((item, index) => (
+                  <li key={index}>✔ {item}</li>
+                ))}
               </ul>
             </div>
 

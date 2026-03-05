@@ -16,6 +16,7 @@ import missionRoutes from "./routes/MissionRoutes.js";
 import healingSectionRoutes from "./routes/healingSectionRoutes.js";
 import galleryRoutes from "./routes/GalleryRoutes.js";
 import gallerySettingsRoutes from './routes/gallerySettingsRoutes.js'
+import websiteSettingsRoutes from "./routes/websiteSettingsRoutes.js";
 
 dotenv.config();
 
@@ -43,6 +44,7 @@ app.use("/api/mission", missionRoutes); // mission endpoint.
 app.use("/api/healing-section", healingSectionRoutes); //about -page endpoint. 
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/gallery-settings", gallerySettingsRoutes);
+app.use("/api/settings", websiteSettingsRoutes);
 
 const PORT = process.env.PORT || 4500;
 

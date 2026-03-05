@@ -46,9 +46,9 @@ const navLinks = [
     ],
   },
   {
-    label: "Psychologists",
+    label: "Website Setting",
     icon: Briefcase,
-    to: "/admin/psychologists",
+    to: "/admin/website-setting",
   },
 ];
 
