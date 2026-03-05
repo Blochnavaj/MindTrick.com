@@ -10,8 +10,8 @@ function PsychologistPage() {
 
             <div>
                 <ServicesHero
-                    title="Mind Trick Psychologist"
-                    description="We offer both face-to-face and online counseling services, with a multidisciplinary team of 200+ experts, ready to support you with any mental health concern."
+                title="Mind Trick Psychologist"
+  description="Meet the psychologist behind Mind Trick Clinic. We provide professional mental health counseling, helping individuals manage stress, anxiety, trauma, and personal challenges through confidential and evidence-based therapy."
                     primaryButtonText="Online Appointment"
                     secondaryButtonText="Explore Our Services"
                      onPrimaryClick={() => navigate("/contact")}

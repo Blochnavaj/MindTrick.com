@@ -3,35 +3,65 @@
 import WebsiteSettings from "../Model/WebsiteSettings.js";
 
 
-// GET settings
+// GET Website Settings
 export const getWebsiteSettings = async (req, res) => {
   try {
-    const settings = await WebsiteSettings.findOne();
-    res.status(200).json(settings);
+
+    let settings = await WebsiteSettings.findOne();
+
+    if (!settings) {
+      settings = await WebsiteSettings.create({});
+    }
+
+    res.status(200).json({
+      success: true,
+      data: settings
+    });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+
   }
 };
 
 
-// UPDATE settings
+
+// UPDATE Website Settings
 export const updateWebsiteSettings = async (req, res) => {
+
   try {
+
     let settings = await WebsiteSettings.findOne();
 
     if (!settings) {
+
       settings = new WebsiteSettings(req.body);
+
     } else {
+
       Object.assign(settings, req.body);
+
     }
 
     await settings.save();
 
     res.status(200).json({
+      success: true,
       message: "Website settings updated successfully",
-      settings,
+      data: settings
     });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+
   }
+
 };

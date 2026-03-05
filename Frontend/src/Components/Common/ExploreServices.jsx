@@ -1,9 +1,9 @@
- import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 function ExploreServices() {
   const [services, setServices] = useState([]);
-  const API = "http://localhost:3000/api/services";
+  const API = `${import.meta.env.VITE_API_BASE_URL}/api/services`;
 
   useEffect(() => {
     const fetchServices = async () => {

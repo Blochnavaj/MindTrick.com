@@ -11,8 +11,8 @@ function ServicesPage() {
                 {/* resuable components */}
 
                 <ServicesHero
-                    title="Mind Trick Services"
-                    description="We offer both face-to-face and online counseling services, with a multidisciplinary team of 200+ experts, ready to support you with any mental health concern."
+                   title="Mind Trick Counseling Services"
+  description="Mind Trick Clinic offers professional psychological counseling services including stress management, anxiety therapy, relationship counseling, and emotional wellness support in a safe and confidential environment."
                     primaryButtonText="Online Appointment"
                     secondaryButtonText="Explore Our Services"
                      onPrimaryClick={() => navigate("/contact")}

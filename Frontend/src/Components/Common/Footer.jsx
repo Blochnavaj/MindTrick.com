@@ -11,7 +11,7 @@ function Footer() {
         const res = await axios.get(
           `${import.meta.env.VITE_API_BASE_URL}/api/settings`
         );
-        setSettings(res.data);
+        setSettings(res.data.data);
       } catch (error) {
         console.error("Failed to fetch settings:", error);
       }
@@ -29,10 +29,10 @@ function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold">
-                MI
+                MT
               </div>
               <h2 className="text-xl font-semibold text-gray-900">
-                Mindful Insights
+                Mind Trick Clinic
               </h2>
             </div>
 
