@@ -1,4 +1,4 @@
- import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 
@@ -8,9 +8,10 @@ function Feedback() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
     const fetchFeedback = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/feedback");
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/feedback`);
         setTestimonials(res.data);
       } catch (error) {
         toast.error("Failed to load feedback");

@@ -1,4 +1,4 @@
- import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 function Testimonials() {
@@ -8,7 +8,7 @@ function Testimonials() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/stats");
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/stats`);
         setStats(res.data);
       } catch (error) {
         console.log(error);

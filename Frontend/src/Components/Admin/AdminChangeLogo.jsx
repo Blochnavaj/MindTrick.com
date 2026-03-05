@@ -1,4 +1,4 @@
- import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Upload, Save } from "lucide-react";
 import { getAuth } from "firebase/auth";
 
@@ -8,7 +8,7 @@ function AdminChangeLogo() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const API_URL = "http://localhost:3000/api/site/logo";
+  const API_URL = `${import.meta.env.VITE_API_BASE_URL}/api/site/logo`;
 
   useEffect(() => {
     fetchLogo();

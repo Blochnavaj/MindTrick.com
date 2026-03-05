@@ -4,22 +4,22 @@ import { assets } from '../assets/assets'
 import MissionSection from '../Components/Common/MissionSection'
 import HealingSeminarSection from '../Components/Common/HealingSeminarSection'
 import Gallery from '../Components/Common/Gallery'
-import {  useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 function About() {
 
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   return (
     <section>
 
       <div>
         <ServicesHero
-          title="About Mind Trick"
-          description="Our clinic is built on compassion, confidentiality, and evidence-based therapy approaches."
-          primaryButtonText="Meet Our Team"
+          title="About Mind Trick Clinic"
+          description="Mind Trick Clinic is dedicated to helping individuals improve their mental and emotional well-being through compassionate counseling and proven psychological techniques. Our goal is to create a safe space where clients can heal, grow, and regain balance in their lives."
+          primaryButtonText="Meet Your Psychologist"
           secondaryButtonText="Book Consultation"
-            onPrimaryClick={() => navigate("/contact")}
-                    onSecondaryClick={() => console.log("Explore Clicked")}
+          onPrimaryClick={() => navigate("/contact")}
+          onSecondaryClick={() => console.log("Explore Clicked")}
         />
       </div>
 

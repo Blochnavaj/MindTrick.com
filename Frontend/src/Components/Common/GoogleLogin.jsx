@@ -1,4 +1,4 @@
- import { signInWithPopup } from "firebase/auth";
+import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../firebase";
 import axios from "axios";
 import { useContext } from "react";
@@ -15,7 +15,7 @@ const GoogleLogin = () => {
 
       const token = await firebaseUser.getIdToken();
 
-      const res = await axios.post("http://localhost:5000/api/auth/google", {
+      const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/google`, {
         token,
       });
 

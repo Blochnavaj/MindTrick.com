@@ -1,13 +1,13 @@
- import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function ModeWork() {
   const [slides, setSlides] = useState([]);
   const [current, setCurrent] = useState(0);
 
-  // 🔥 Fetch slides from backend
+  // 🔥 Fetch slides from backend  
   useEffect(() => {
-    fetch("http://localhost:3000/api/how-it-works")
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/how-it-works`)
       .then((res) => res.json())
       .then((data) => {
         setSlides(data);

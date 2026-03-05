@@ -11,7 +11,7 @@ function TopBar() {
         const res = await axios.get(
           `${import.meta.env.VITE_API_BASE_URL}/api/settings`
         );
-        setSettings(res.data);
+        setSettings(res.data.data);
       } catch (error) {
         console.error("Failed to fetch settings:", error);
       }

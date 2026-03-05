@@ -1,4 +1,4 @@
- import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
@@ -14,7 +14,7 @@ function FAQ() {
 
   const fetchFAQs = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/faq");
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/faq`);
 
       const allFaqs = res.data.data;
 
@@ -46,10 +46,10 @@ function FAQ() {
   return (
     <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16 px-4 md:px-12">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14">
-        
+
         {/* LEFT SIDE */}
         <div className="flex flex-col justify-between">
-          
+
           {/* Left Top Content */}
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">
