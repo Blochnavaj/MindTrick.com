@@ -40,7 +40,7 @@ const navLinks = [
           { label: "Gallery", to: "/admin/website/about/gallery" },
         ],
       },
-      { label: "Contact Page", to: "/admin/website/contact" },
+      // { label: "Contact Page", to: "/admin/website/contact" },
       { label: "Services Page", to: "/admin/website/services" },
       { label: "Doctor Details", to: "/admin/website/psychologists" },
     ],
