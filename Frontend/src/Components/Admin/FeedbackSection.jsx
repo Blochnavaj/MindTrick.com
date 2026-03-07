@@ -43,14 +43,14 @@ function FeedbackSection() {
       setLoadingId(item._id);
 
       if (item.newItem) {
-        await axios.post("http://localhost:3000/api/feedback", {
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/feedback`, {
           name: item.name,
           text: item.text,
         });
         toast.success("Feedback added successfully");
       } else {
         await axios.put(
-          `http://localhost:3000/api/feedback/${item._id}`,
+          `${import.meta.env.VITE_API_BASE_URL}/api/feedback/${item._id}`,
           {
             name: item.name,
             text: item.text,
@@ -70,7 +70,7 @@ function FeedbackSection() {
   const deleteFeedback = async (id) => {
     try {
       setLoadingId(id);
-      await axios.delete(`http://localhost:3000/api/feedback/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/feedback/${id}`);
       toast.success("Deleted successfully");
       fetchFeedback();
     } catch (error) {

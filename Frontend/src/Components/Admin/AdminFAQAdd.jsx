@@ -37,14 +37,14 @@ function AdminFAQAdd() {
 
     try {
       if (editId) {
-        await axios.put(`http://localhost:3000/api/faq/${editId}`, {
+        await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/faq/${editId}`, {
           question,
           answer,
           category,
         });
         toast.success("FAQ Updated Successfully ✅");
       } else {
-        await axios.post("http://localhost:3000/api/faq", {
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/faq`, {
           question,
           answer,
           category,
@@ -61,7 +61,7 @@ function AdminFAQAdd() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/api/faq/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/faq/${id}`);
       toast.success("FAQ Deleted 🗑️");
       fetchFAQs();
     } catch (error) {
@@ -172,8 +172,8 @@ function AdminFAQAdd() {
 
                 <span
                   className={`text-xs px-3 py-1 rounded-full whitespace-nowrap ${faq.category === "left"
-                      ? "bg-blue-100 text-blue-600"
-                      : "bg-purple-100 text-purple-600"
+                    ? "bg-blue-100 text-blue-600"
+                    : "bg-purple-100 text-purple-600"
                     }`}
                 >
                   {faq.category}

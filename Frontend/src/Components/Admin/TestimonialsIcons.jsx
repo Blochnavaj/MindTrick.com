@@ -8,7 +8,7 @@ function TestimonialsIcons() {
   const [loadingId, setLoadingId] = useState(null);
   const [pageLoading, setPageLoading] = useState(true);
 
-  // Fetch all stats"http://localhost:3000/api/stats"
+  // Fetch all stats
   const fetchStats = async () => {
     try {
       const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/stats`);

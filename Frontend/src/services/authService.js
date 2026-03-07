@@ -10,7 +10,7 @@ export const loginWithGoogle = async () => {
   // 2. Get Firebase ID token
   const token = await result.user.getIdToken();
 
-  // 3. Call backend (✅ CORRECT URL) "http://localhost:3000/api/firebase-login"
+  // 3. Call backend (✅ CORRECT URL)
   const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/firebase-login`, {
     method: "POST",
     headers: {

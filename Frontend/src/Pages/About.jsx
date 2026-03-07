@@ -1,6 +1,6 @@
 import React from 'react'
 import ServicesHero from '../Components/Common/ServicesHero'
-import { assets } from '../assets/assets'
+ 
 import MissionSection from '../Components/Common/MissionSection'
 import HealingSeminarSection from '../Components/Common/HealingSeminarSection'
 import Gallery from '../Components/Common/Gallery'
