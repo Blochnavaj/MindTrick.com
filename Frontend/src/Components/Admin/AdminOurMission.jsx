@@ -57,7 +57,6 @@ function AdminOurMission() {
 
       await axios.put(`${API}/api/mission/update`, formData, {
         headers: {
-          "Content-Type": "multipart/form-data",
           token: localStorage.getItem("adminToken"),
         },
       });

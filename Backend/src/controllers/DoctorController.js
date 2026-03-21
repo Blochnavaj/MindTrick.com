@@ -1,5 +1,4 @@
 import Doctor from "../Model/DoctorModel.js";
-import cloudinary from "../Config/cloudinary.js";
 
 // GET Doctor Profile
 export const getDoctor = async (req, res) => {
@@ -12,11 +11,13 @@ export const getDoctor = async (req, res) => {
 
     res.status(200).json(doctor);
   } catch (error) {
+    console.log("GET ERROR:", error);
     res.status(500).json({ message: error.message });
   }
 };
 
-// CREATE OR UPDATE Doctor
+
+// CREATE / UPDATE Doctor
 export const updateDoctor = async (req, res) => {
   try {
     const {
@@ -37,16 +38,29 @@ export const updateDoctor = async (req, res) => {
 
     let doctor = await Doctor.findOne();
 
+    // ✅ keep old image if not uploaded
     let imageUrl = doctor?.image || "";
 
-    // If image uploaded
+    // ✅ multer-storage-cloudinary already uploads
     if (req.file) {
-      const result = await cloudinary.uploader.upload(req.file.path, {
-        folder: "doctor_profile",
-      });
-
-      imageUrl = result.secure_url;
+      imageUrl = req.file.path;
     }
+
+    // ✅ safe parse function
+    const safeParse = (str, fallback = []) => {
+      try {
+        if (!str || str === "undefined" || str === "null") {
+          return fallback;
+        }
+        return JSON.parse(str);
+      } catch (err) {
+        console.log("JSON parse error:", err);
+        return fallback;
+      }
+    };
+
+    const parsedSpecializations = safeParse(specializations, []);
+    const parsedEducation = safeParse(education, []);
 
     if (!doctor) {
       doctor = new Doctor({
@@ -62,8 +76,8 @@ export const updateDoctor = async (req, res) => {
         email,
         location,
         image: imageUrl,
-        specializations: JSON.parse(specializations),
-        education: JSON.parse(education),
+        specializations: parsedSpecializations,
+        education: parsedEducation,
       });
     } else {
       doctor.name = name;
@@ -78,8 +92,8 @@ export const updateDoctor = async (req, res) => {
       doctor.email = email;
       doctor.location = location;
       doctor.image = imageUrl;
-      doctor.specializations = JSON.parse(specializations);
-      doctor.education = JSON.parse(education);
+      doctor.specializations = parsedSpecializations;
+      doctor.education = parsedEducation;
     }
 
     await doctor.save();
@@ -89,7 +103,14 @@ export const updateDoctor = async (req, res) => {
       message: "Doctor profile updated successfully",
       doctor,
     });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.log("UPDATE ERROR:", error);
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
+
+    res.status(500).json({
+      message: error.message,
+    });
   }
 };

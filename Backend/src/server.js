@@ -23,9 +23,9 @@ dotenv.config();
 const app = express();
 
 // Middlewares
-app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cors());
 
 //connectDB
 connectDB();
@@ -45,6 +45,14 @@ app.use("/api/healing-section", healingSectionRoutes); //about -page endpoint.
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/gallery-settings", gallerySettingsRoutes);
 app.use("/api/settings", websiteSettingsRoutes);
+app.get("/api/ping", (req, res) => res.status(200).send("pong"));
+
+// Keep Render backend awake
+setInterval(() => {
+  fetch("https://mindtrick-com-backend.onrender.com/api/ping")
+    .then(() => console.log("Self-ping successful. Kept awake."))
+    .catch((err) => console.log("Self-ping failed:", err.message));
+}, 14 * 60 * 1000); // 14 mins
 
 const PORT = process.env.PORT || 4500;
 

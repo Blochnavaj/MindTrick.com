@@ -82,9 +82,7 @@ function AdminGallery() {
     try {
       setLoading(true);
 
-      await axios.post(`${API}/api/gallery/upload`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      await axios.post(`${API}/api/gallery/upload`, formData);
 
       toast.success("Images uploaded successfully");
 

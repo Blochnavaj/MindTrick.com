@@ -79,131 +79,143 @@ function AdminFAQAdd() {
 
   return (
     <div className="w-full">
-
-      <div className="max-w-6xl mx-auto bg-white rounded-xl lg:rounded-2xl shadow-sm lg:shadow-md p-4 sm:p-6 lg:p-10">
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 lg:p-10">
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 lg:mb-8">
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-800">
-            Manage FAQs
-          </h2>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+              Manage FAQs
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">Add, edit, and organize frequently asked questions.</p>
+          </div>
 
           <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg transition w-full sm:w-auto text-sm sm:text-base"
+            onClick={() => {
+              if (showForm && editId) resetForm();
+              else setShowForm(!showForm);
+            }}
+            className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow active:scale-95 w-full sm:w-auto"
           >
             {showForm ? <X size={18} /> : <Plus size={18} />}
-            {showForm ? "Close" : "Add FAQ"}
+            {showForm && editId ? "Cancel Edit" : showForm ? "Close Form" : "Add New FAQ"}
           </button>
         </div>
 
         {/* Form Section */}
         {showForm && (
-          <div className="bg-gray-50 p-4 sm:p-6 rounded-xl border shadow-sm mb-8">
-            <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="bg-gray-50/80 p-6 sm:p-8 rounded-2xl border border-gray-100 mb-10 overflow-hidden relative">
+            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+            <form onSubmit={handleSubmit} className="space-y-6">
 
-              {/* Question */}
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  Question
-                </label>
-                <input
-                  type="text"
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  className="w-full border rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-400 outline-none"
-                  required
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Question
+                  </label>
+                  <input
+                    type="text"
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="e.g., How do I reset my password?"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all outline-none"
+                    required
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Answer
+                  </label>
+                  <textarea
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    rows="4"
+                    placeholder="Provide a clear and concise answer..."
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all outline-none resize-y"
+                    required
+                  />
+                </div>
+
+                <div className="md:col-span-1">
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    FAQ Position
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all outline-none cursor-pointer"
+                  >
+                    <option value="left">Left Column</option>
+                    <option value="right">Right Column</option>
+                  </select>
+                </div>
               </div>
 
-              {/* Answer */}
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  Answer
-                </label>
-                <textarea
-                  value={answer}
-                  onChange={(e) => setAnswer(e.target.value)}
-                  rows="4"
-                  className="w-full border rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-400 outline-none"
-                  required
-                />
-              </div>
-
-              {/* Category */}
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  FAQ Position
-                </label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full border rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-400 outline-none"
+              <div className="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-3 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-95 flex items-center justify-center gap-2"
                 >
-                  <option value="left">Left Side</option>
-                  <option value="right">Right Side</option>
-                </select>
+                  {editId ? "Save Changes" : "Publish FAQ"}
+                </button>
               </div>
-
-              <button
-                type="submit"
-                className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-lg transition text-sm sm:text-base"
-              >
-                {editId ? "Update FAQ" : "Save FAQ"}
-              </button>
-
             </form>
           </div>
         )}
 
         {/* FAQ Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 gap-5 lg:gap-6">
-
-          {faqs.map((faq) => (
-            <div
-              key={faq._id}
-              className="bg-gray-50 p-4 sm:p-5 rounded-xl border shadow-sm hover:shadow-md transition flex flex-col"
-            >
-
-              <div className="flex justify-between items-start mb-2 gap-3">
-                <h4 className="font-semibold text-base sm:text-lg text-gray-800">
-                  {faq.question}
-                </h4>
-
-                <span
-                  className={`text-xs px-3 py-1 rounded-full whitespace-nowrap ${faq.category === "left"
-                    ? "bg-blue-100 text-blue-600"
-                    : "bg-purple-100 text-purple-600"
-                    }`}
-                >
-                  {faq.category}
-                </span>
-              </div>
-
-              <p className="text-gray-600 text-sm mb-4">
-                {faq.answer}
-              </p>
-
-              <div className="flex justify-end gap-4 mt-auto">
-                <button
-                  onClick={() => handleEdit(faq)}
-                  className="text-sky-600 hover:scale-110 transition"
-                >
-                  <Edit size={18} />
-                </button>
-
-                <button
-                  onClick={() => handleDelete(faq._id)}
-                  className="text-red-600 hover:scale-110 transition"
-                >
-                  <Trash2 size={18} />
-                </button>
-              </div>
-
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {faqs.length === 0 && !showForm ? (
+            <div className="col-span-full py-12 text-center text-gray-500 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+              <p>No FAQs added yet. Click "Add New FAQ" to get started.</p>
             </div>
-          ))}
-        </div>
+          ) : (
+            faqs.map((faq) => (
+              <div
+                key={faq._id}
+                className="group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-indigo-100 transition-all duration-300 flex flex-col relative overflow-hidden"
+              >
+                <div className="absolute top-0 left-0 w-1 h-full bg-gray-200 group-hover:bg-indigo-400 transition-colors"></div>
 
+                <div className="flex justify-between items-start mb-3 gap-4 pl-2">
+                  <h4 className="font-semibold text-lg text-gray-900 leading-snug">
+                    {faq.question}
+                  </h4>
+                  <span
+                    className={`text-xs px-3 py-1 font-medium rounded-full whitespace-nowrap border ${faq.category === "left"
+                        ? "bg-blue-50 text-blue-700 border-blue-100"
+                        : "bg-purple-50 text-purple-700 border-purple-100"
+                      }`}
+                  >
+                    {faq.category === "left" ? "Left" : "Right"}
+                  </span>
+                </div>
+
+                <p className="text-gray-600 text-sm leading-relaxed mb-6 pl-2 flex-grow">
+                  {faq.answer}
+                </p>
+
+                <div className="flex justify-end gap-2 mt-auto pt-4 border-t border-gray-50">
+                  <button
+                    onClick={() => handleEdit(faq)}
+                    className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                    title="Edit FAQ"
+                  >
+                    <Edit size={18} />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(faq._id)}
+                    className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    title="Delete FAQ"
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </div>
     </div>
   );
